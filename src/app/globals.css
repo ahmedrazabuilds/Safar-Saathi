@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  /* TEZGAH Reference Image — Warm Paper Counter Design System */
+  --paper-canvas: #f6f1e6;       /* Main warm parchment workspace */
+  --paper-rail: #ece5d5;         /* Sidebar & aged linen rail */
+  --paper-card: #fffdfa;         /* Crisp ivory slip / main card */
+  --paper-inset: #f0eadc;        /* Secondary card / table header / track */
+  --paper-rule: #dbd1be;         /* Hairline warm border & divider */
+  --paper-rule-strong: #c4b79f;  /* Emphasized border / active outline */
+
+  /* Ink Typography */
+  --ink-primary: #221e18;        /* Warm espresso charcoal ink */
+  --ink-secondary: #625a4c;      /* Bark muted copy */
+  --ink-muted: #8a806f;          /* Caption / placeholder ink */
+
+  /* Deep Olive-Forest Blackboard Surfaces */
+  --olive-dark: #253425;         /* Hero panel / dark dashboard block */
+  --olive-panel: #1d291d;        /* Recessed stat block inside hero */
+  --olive-border: #3a4c3a;       /* Subtle rule inside dark panels */
+  --olive-mint: #9fe0b4;         /* High-contrast peak/positive on olive */
+  --olive-sage: #6a9979;         /* Secondary bar / muted text on olive */
+
+  /* Brand & Status Accents */
+  --terracotta: #c94a29;         /* Primary action / alert / active stamp */
+  --terracotta-hover: #aa3c1f;
+  --terracotta-soft: #faeae4;
+  --terracotta-border: #e8b7a5;
+
+  --herb: #2f6b46;               /* Success / completed / healthy stock */
+  --herb-soft: #e6f0e9;
+  --herb-border: #b6d1bf;
+
+  --harvest: #b37314;            /* Warning / pending / delayed clock */
+  --harvest-soft: #faf0da;
+  --harvest-border: #e5caa0;
+
+  --slate-olive: #485b4c;        /* In transit / on route / secondary info */
+  --slate-olive-soft: #e8ede8;
+  --slate-olive-border: #c1ccc2;
+
+  /* Compatibility mappings */
+  --background: var(--paper-canvas);
+  --foreground: var(--ink-primary);
+  --surface: var(--paper-card);
+  --border: var(--paper-rule);
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--paper-canvas);
+    color: var(--ink-primary);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Subtle warm paper grain background pattern */
+  body {
+    background-image: radial-gradient(
+      rgba(34, 30, 24, 0.03) 1px,
+      transparent 0
+    );
+    background-size: 20px 20px;
+  }
+
+  * {
+    border-color: var(--paper-rule);
+  }
+
+  select,
+  input,
+  textarea {
+    color-scheme: light;
+  }
+
+  ::selection {
+    background-color: rgba(201, 74, 41, 0.18);
+    color: #221e18;
+  }
+}
+
+/* Shared editorial display heading utility */
+.tz-display {
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.tz-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.tz-dashed {
+  border-style: dashed;
+  border-color: #d0c4ae;
+}
+
+.tz-card {
+  background-color: var(--paper-card);
+  border: 1px solid var(--paper-rule);
+  box-shadow: 0 1px 2px rgba(34, 30, 24, 0.05);
+}
+
+.tz-card-olive {
+  background-color: var(--olive-dark);
+  border: 1px solid #1b261b;
+  color: #f6f1e6;
+  box-shadow: 0 6px 18px rgba(34, 30, 24, 0.14);
+}
+
+.tz-input {
+  background-color: #fffdfa;
+  border: 1px solid #cfc4b0;
+  color: var(--ink-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.tz-input::placeholder {
+  color: #938976;
+}
+
+.tz-input:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(201, 74, 41, 0.13);
+  background-color: #ffffff;
+}
+
+/* Subtle top market awning stripe motif used sparingly on brand chrome */
+.tz-awning {
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #253425 0px,
+    #253425 14px,
+    #f6f1e6 14px,
+    #f6f1e6 28px
+  );
+  border-bottom: 1px solid #cfc4b0;
+}
+
+/* Warm printed cartography styling for Leaflet OpenStreetMap tiles */
+.leaflet-container {
+  font-family: inherit;
+  background: #ece5d5;
+  color: #221e18;
+}
+
+.leaflet-tile-pane {
+  filter: sepia(0.22) saturate(0.78) brightness(0.98) contrast(0.96);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #cfc4b0 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(34, 30, 24, 0.12) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #fffdfa !important;
+  color: #221e18 !important;
+  border-bottom: 1px solid #dbd1be !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #f0eadc !important;
+  color: #c94a29 !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(255, 253, 250, 0.9) !important;
+  color: #625a4c !important;
+  border-top-left-radius: 6px;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #2f6b46 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  background-color: #fffdfa !important;
+  color: #221e18 !important;
+  box-shadow: 0 12px 28px rgba(34, 30, 24, 0.16) !important;
+  border: 1px solid #dbd1be !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #fffdfa !important;
+  border: 1px solid #dbd1be !important;
+}
+
+.leaflet-popup-close-button {
+  color: #625a4c !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #c94a29 !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+/* Warm paper custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc4b0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5a78f;
+}
